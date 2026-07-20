@@ -1,5 +1,5 @@
 LInSARRFE<-function(imageRaster, coherence_map, param, eth, xi=0.9){
-  
+  print("ln sarfe")
   if (dim(imageRaster)[1]<13 || dim(imageRaster)[1]<13) {
     stop("Please, insert an image with dimensions larger than 13 and repeat the
          process")
@@ -75,7 +75,9 @@ LInSARRFE<-function(imageRaster, coherence_map, param, eth, xi=0.9){
       break
     }
   }
-  
+
+  print(psi_epsilon)
+  stop()
   s <- 11
   margin <- (s+1)/2  # Calculate the size of the margin for the neighborhood/lines
   marginm1 <- margin-1  # Calculate the margin minus 1/columns
@@ -585,12 +587,12 @@ LInSARRFE<-function(imageRaster, coherence_map, param, eth, xi=0.9){
   return(final_image)
 }
 
+source("/home/schreiner/Projekte/IC/MDPI_template/Code/dFuncGierullEq7.R")
 #pacotes
 library(terra)
 library(raster)
 library(circular)
-library(FDDPhase)
-library(Filters)
+library(filters)
 
 # Aplicar o filtro
 map.coherence <- raster("map_coherence_gierull.tif")

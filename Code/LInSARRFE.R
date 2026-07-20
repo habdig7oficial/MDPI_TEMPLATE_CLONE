@@ -1,5 +1,4 @@
-LInSARRFE<-function(imageRaster, coherence_map, param, eth, xi=0.90){
-  
+LInSARRFE<-function(imageRaster, coherence_map, param, eth, xi=0.90){  
   if (dim(imageRaster)[1]<13 || dim(imageRaster)[1]<13) {
     stop("Please, insert an image with dimensions larger than 13 and repeat the
          process")
@@ -16,7 +15,7 @@ LInSARRFE<-function(imageRaster, coherence_map, param, eth, xi=0.90){
     if (is.complex(C) || is.complex(S)) {
       stop("Error: C and S must be real, but they are complex.")
     }
-    
+    1
     if (C > 0) {
       psi_barr <- atan(S / C)
     } else if (C < 0 && S >= 0) {
@@ -99,7 +98,12 @@ LInSARRFE<-function(imageRaster, coherence_map, param, eth, xi=0.90){
   }
   
   integral_func <- function(l) {
-    integrate(dFuncGierullEq7, lower = -l, upper = l, subdivisions = 1000, param = param)$value
+     # print("gierull")
+      #print(l)
+      a <- integrate(dFuncGierullEq7, lower = -l, upper = l, subdivisions = 1000, param = param)$value
+     # print("final  integrate")
+     # print(a)
+    a
   }
   
   integral <- xi
@@ -107,22 +111,42 @@ LInSARRFE<-function(imageRaster, coherence_map, param, eth, xi=0.90){
   upper_limit <- pi
   psi_xi <- (-lower_limit + upper_limit) / 2
   estimated_value<-integral_func(psi_xi)
+
+  print("PSI de Xi")
+  print(psi_xi)
+
+  print("Gierull point")
+  print(dFuncGierullEq7(2.5, c(0.7, 0.0, 16)))
+
+  print("Integrate Max")
+  print(integrate(dFuncGierullEq7, lower = -pi, upper = pi, subdivisions = 1000, param = param)$value)
+  print("end Max")
   
   tolerance <- 0.001
   dm <- imageRaster
+
+  options(digits = 15)
   for (d in 1:length(dm)) {
-    estimated_value<-integral_func(dm[d])
-    if(abs(estimated_value - integral) < tolerance){
+      estimated_value<-integral_func(dm[d])
+      print(dm[d])
+      print(abs(estimated_value - integral))
+      if(abs(estimated_value - integral) < tolerance){
       psi_xi <- dm[d]
       break
     }
   }
+
+  print("END VALUE")
+  print(psi_xi)
   
   s <- 11
   margin <- (s+1)/2  # Calculate the size of the margin for the neighborhood/lines
   marginm1 <- margin-1  # Calculate the margin minus 1/columns
   
   window_angle <- seq(0,19)*pi/20
+
+  print("Window angle")
+  print(window_angle)
   
   for (i in margin:(nrow(imageRaster) - marginm1)) {
     for (j in margin:(ncol(imageRaster) - marginm1)) {
@@ -369,7 +393,10 @@ LInSARRFE<-function(imageRaster, coherence_map, param, eth, xi=0.90){
         w <- matrix(0, nrow = 13, ncol = 13)
         for (kx in 1:13) {
           for (ky in 1:13) {
-            w[kx, ky] <- 1 / sqrt((kx - 7)^2 + (ky - 7)^2)
+              w[kx, ky] <- 1 / sqrt((kx - 7)^2 + (ky - 7)^2)
+
+              print("OK")
+              print( 1 / sqrt((kx - 7)^2 + (ky - 7)^2))
           }
         }
         w[7,7] <- 0  # Delete masked pixels

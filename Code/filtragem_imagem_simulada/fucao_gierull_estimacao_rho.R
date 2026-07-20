@@ -2,7 +2,11 @@
 # modelo Gierull
 
 dFuncGierullEq7 <- function(x, param){
-  
+
+  print(x)
+
+    
+    
   if (!is.numeric(param[3]) || param[3] %% 1 != 0) {
     stop("Please, set the number of looks to an integer value")
   }

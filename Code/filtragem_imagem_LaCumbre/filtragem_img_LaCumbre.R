@@ -2,14 +2,18 @@ library(terra)
 library(raster)
 library(circular)
 #library(FDDPhase)
-library(Filters)
+library(filters)
+
+source("/home/schreiner/Projekte/IC/MDPI_template/Code/dFuncGierullEq7.R")
+source("/home/schreiner/Projekte/IC/MDPI_template/Code/LInSARRFE.R")
 
 # Importando imgem (imagem .tif)
-data <- raster("diff_phase_LaCumbre.tif")
-y <- raster::as.matrix(data[475:820, 355:846, drop=FALSE])
+data <- raster("./phi_raster_noisy.tif")
+print(dim(data))
+y <- raster::as.matrix(data)
 
 #mapa de coerencia
-map.coherence <- raster("mle.Cauchy_SAR.tif")
+map.coherence <- raster("./map_coherence_gierull.tif")
 map.coherence <- raster::as.matrix(map.coherence)
 
 #aplicar o filtro
